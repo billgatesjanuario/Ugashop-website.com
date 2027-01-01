@@ -36,7 +36,7 @@ export default function HeroSection({ onDownloadApk, onOpenAccess }: HeroSection
           <div className="flex flex-col justify-center lg:col-span-7">
             <ScrollReveal variant="text" delay={0}>
               <p className="mb-4 text-sm font-medium text-ugashop-orange-dark">
-                Uganda Marketplace App · Android
+                Ugashop · Uganda Online Marketplace
               </p>
             </ScrollReveal>
 
