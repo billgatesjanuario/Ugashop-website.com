@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ugashop-orange: #FF6A00;
+  --color-ugashop-orange-dark: #E05500;
+  --color-ugashop-orange-light: #FF8F3D;
+  --color-ugashop-peach: #FFEFE3;
+  --color-ugashop-peach-soft: #FFF7F1;
+  --color-ugashop-cream: #FFF7F2;
+  --color-ugashop-orange-red: #E94E1B;
+  --color-ugashop-orange-wave: #FF7A1A;
+  --color-ugashop-surface: #FFFFFF;
+  --color-ugashop-variant: #F4F1EC;
+  --color-ugashop-ink: #14171A;
+  --color-ugashop-muted: #5B636E;
+  --color-ugashop-border: #EAE5DE;
+  --color-whatsapp: #25D366;
+  --color-whatsapp-dark: #128C7E;
+  --color-lowest: #16A34A;
+  --color-lowest-bg: #DCFCE7;
+  --color-verified: #0EA5E9;
+  --color-amber-star: #F59E0B;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+@keyframes waveDriftRight {
+  0% {
+    transform: translate3d(-3.5%, 0, 0);
+  }
+  100% {
+    transform: translate3d(3.5%, 0, 0);
+  }
+}
+
+@keyframes waveDriftLeft {
+  0% {
+    transform: translate3d(3.5%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-3.5%, 0, 0);
+  }
+}
+
+@keyframes waveDriftGentle {
+  0% {
+    transform: translate3d(-2%, 0, 0);
+  }
+  100% {
+    transform: translate3d(2.5%, 4px, 0);
+  }
+}
+
+.wave-drift-slow {
+  animation: waveDriftGentle 8s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.wave-drift-top-1 {
+  animation: waveDriftRight 8s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.wave-drift-top-2 {
+  animation: waveDriftLeft 8s ease-in-out -2.4s infinite alternate;
+  will-change: transform;
+}
+
+.wave-drift-top-3 {
+  animation: waveDriftRight 8s ease-in-out -4.8s infinite alternate;
+  will-change: transform;
+}
+
+.wave-drift-bot-1 {
+  animation: waveDriftLeft 8s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.wave-drift-bot-2 {
+  animation: waveDriftRight 8s ease-in-out -2.8s infinite alternate;
+  will-change: transform;
+}
+
+.wave-drift-bot-3 {
+  animation: waveDriftLeft 8s ease-in-out -5.2s infinite alternate;
+  will-change: transform;
+}
+
+@keyframes productCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.product-card-enter {
+  animation: productCardEnter 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.scroll-reveal {
+  transition:
+    opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 640ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal[data-visible="false"][data-reveal="text"] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+}
+
+.scroll-reveal[data-visible="false"][data-reveal="image"] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.95);
+}
+
+.scroll-reveal[data-visible="false"][data-reveal="left"] {
+  opacity: 0;
+  transform: translate3d(-24px, 0, 0);
+}
+
+.scroll-reveal[data-visible="false"][data-reveal="right"] {
+  opacity: 0;
+  transform: translate3d(24px, 0, 0);
+}
+
+.scroll-reveal[data-visible="false"][data-reveal="fade"] {
+  opacity: 0;
+  transform: none;
+}
+
+.scroll-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFF7F2;
+    color: var(--color-ugashop-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: transparent;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .scroll-reveal,
+    .scroll-reveal[data-visible="false"] {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

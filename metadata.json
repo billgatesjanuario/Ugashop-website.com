@@ -1,0 +1,6 @@
+{
+  "name": "Ugashop Marketplace",
+  "description": "Compare real shop prices across Uganda, chat with verified sellers by voice or WhatsApp, and pay with MTN MoMo or Airtel Money.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
